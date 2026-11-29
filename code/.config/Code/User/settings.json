@@ -46,8 +46,9 @@
   "extensions.autoUpdate": "off",
   "files.associations": {
     "*.bak": "shellscript",
-    "*.desktop": "dotenv",
+    "*.desktop": "c",
     "*.ron": "rust",
+    "**/nano/nanorc": "properties",
     "**/ublock/*filters*": "diff",
     "**/zsh/functions/*": "shellscript"
   },

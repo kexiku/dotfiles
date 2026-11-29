@@ -45,10 +45,11 @@
   "extensions.autoCheckUpdates": false,
   "extensions.autoUpdate": "off",
   "files.associations": {
-    "**/zsh/functions/*": "shellscript",
     "*.bak": "shellscript",
     "*.desktop": "dotenv",
-    "*.ron": "rust"
+    "*.ron": "rust",
+    "**/ublock/*filters*": "diff",
+    "**/zsh/functions/*": "shellscript"
   },
   "files.exclude": {
     ".directory": true // directory's metadata file for KDE Plasma

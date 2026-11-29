@@ -54,6 +54,9 @@ www.youtube.com##.paper-toast-open.yt-notification-action-renderer.style-scope.t
 www.youtube.com###text-container > .yt-notification-action-renderer.style-scope
 www.youtube.com###toast > .yt-notification-action-renderer.style-scope
 
+www.youtube.com##.snackbarViewModelTitle > .ytAttributedStringWhiteSpacePreWrap.ytAttributedStringHost
+www.youtube.com##.snackbarViewModelEngagementBarWrapper
+
 ! ------------------------------------------------------------------------------------------------------------------------/
 
 ! Hide top news, playables games and other bullshit
@@ -77,7 +80,10 @@ accounts.google.com/gsi/*
 ! Disable ChatGPT ads
 chatgpt.com##.dark\:bg-token-main-surface-secondary.text-token-text-primary.bg-token-bg-primary.border-token-border-default.md\:items-center.shadow-xxs.gap-4.dark\:border-transparent.lg\:mx-auto.\[text-wrap\:pretty\].text-sm.pe-3.ps-5.py-4.border.rounded-3xl.items-start.w-full.flex
 
-
 ! ------------------------------------------------------------------------------------------------------------------------/
 ! 🛡️ OTHER FILTERS
 ! ------------------------------------------------------------------------------------------------------------------------/
+
+! Oct 4, 2026 https://daily.dev
+||media.daily.dev/image/upload/s--lf8LUJjq--/*f_auto*/v1732012913/login-popover-dailydev_mxb7lw$image
+||media.daily.dev/image/upload/s--lf8LUJjq--/*f_auto*/v1732012913/login-popover-dailydev_mxb7lw$image

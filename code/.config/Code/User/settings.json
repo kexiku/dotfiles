@@ -48,7 +48,7 @@
     "*.bak": "shellscript",
     "*.desktop": "c",
     "*.ron": "rust",
-    "**/nano/nanorc": "properties",
+    "**/nano/nanorc": "shellscript",
     "**/ublock/*filters*": "diff",
     "**/zsh/functions/*": "shellscript"
   },

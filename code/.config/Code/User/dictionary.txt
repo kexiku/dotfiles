@@ -183,6 +183,7 @@ Popout
 positionlog
 Powerline
 PPID
+precomposed
 prevword
 promptcolor
 punct

@@ -32,6 +32,16 @@
     "when": "textInputFocus"
   },
   {
+    "key": "alt+.",
+    "command": "editor.action.quickFix",
+    "when": "editorHasCodeActionsProvider && textInputFocus && !editorReadonly"
+  },
+  {
+    "key": "ctrl+.",
+    "command": "editor.action.quickFix",
+    "when": "editorHasCodeActionsProvider && textInputFocus && !editorReadonly"
+  },
+  {
     "key": "ctrl+o",
     "command": "workbench.action.files.openFolder",
     "when": "openFolderWorkspaceSupport"

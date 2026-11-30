@@ -278,7 +278,7 @@ include "/usr/share/nano/*.nanorc"
 ## keycode, which is hard-bound to the backspace function.  So, if you
 ## normally use <Backspace> for backspacing and not ^H, you can make
 ## <Ctrl+Backspace> delete the word to the left of the cursor with:
-# bind ^H chopwordleft main
+bind ^H chopwordleft main
 
 ## For a more mnemonic Comment keystroke (overriding Cut-from-cursor):
 # bind M-K comment main
@@ -293,8 +293,8 @@ include "/usr/share/nano/*.nanorc"
 
 ## For quickly uppercasing or lowercasing the word that the cursor is on.
 ## (These effectively select a word and pipe it through a sed command.)
-# bind Sh-M-U "{nextword}{mark}{prevword}{execute}| sed 's/.*/\U&/' {enter}" main
-# bind Sh-M-L "{nextword}{mark}{prevword}{execute}| sed 's/.*/\L&/' {enter}" main
+bind M-U "{nextword}{mark}{prevword}{execute}| sed 's/.*/\U&/' {enter}" main
+bind M-L "{nextword}{mark}{prevword}{execute}| sed 's/.*/\L&/' {enter}" main
 
 ## For copying a marked region to the system clipboard:
 # bind Sh-M-C "{execute}| xsel -ib {enter}{undo}" main
@@ -308,34 +308,39 @@ include "/usr/share/nano/*.nanorc"
 ## If you would like nano to have keybindings that are more "usual",
 ## such as ^O for Open, ^F for Find, ^H for Help, and ^Q for Quit,
 ## then uncomment these:
-# bind ^X cut main
-# bind ^C copy main
-# bind ^V paste all
-# bind ^Q exit all
-# bind ^S savefile main
+bind ^X cut main
+bind ^C copy main
+bind ^V paste all
+bind ^Q exit all
+bind ^S savefile main
 # bind ^W writeout main
 # bind ^O insert main
 # set multibuffer
 # bind ^H help all
 # bind ^H exit help
-# bind ^F whereis all
+bind ^F whereis all
+bind ^B wherewas all
 # bind ^G findnext all
-# bind ^B wherewas all
 # bind ^D findprevious all
 # bind ^R replace main
+# bind ^T gotoline main
+# bind ^T gotodir browser
 # unbind ^U all
 # unbind ^N main
 # unbind ^Y all
 # unbind M-J main
 # unbind M-T main
 # bind ^A mark main
-# bind ^P location main
-# bind ^T gotoline main
-# bind ^T gotodir browser
+bind ^P location main
 # bind ^T cutrestoffile execute
 # bind ^L linter execute
-# bind ^E execute main
-# bind ^K "{mark}{end}{zap}" main
-# bind ^U "{mark}{home}{zap}" main
-# bind ^Z undo main
-# bind ^Y redo main
+bind ^E execute main
+bind ^Z undo main
+bind ^Y redo main
+
+## Emacs-style keybindings:
+bind ^W chopwordleft main
+bind M-D chopwordright main
+bind ^Space mark main
+bind ^U "{mark}{home}{zap}" main
+bind ^K "{mark}{end}{zap}" main

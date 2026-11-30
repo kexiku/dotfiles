@@ -39,6 +39,7 @@ compinstall
 complist
 constantshow
 cssclasses
+curpos
 cutbuffer
 cutfromcursor
 cutrestoffile
@@ -257,6 +258,7 @@ Wimblows
 wlan
 wordbounds
 wordchars
+writeout
 xdpyinfo
 XOFF
 xsel

@@ -1,10 +1,10 @@
 [[ -n "${_CONFIG_LOADED:-}" ]] && return || _CONFIG_LOADED=1
 
+TARGET_DIR="$HOME"
 BACKUP_DIR="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 PACKAGES="${ROOT_DIR}/packages"
 
 SHARED_DIRS=(
-  "$HOME"
   "${HOME}/.config"
   "${HOME}/.config/autostart"
   "${HOME}/.config/Code"

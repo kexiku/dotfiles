@@ -5,14 +5,14 @@ source "${ROOT_DIR}/lib/helpers.sh"
 
 prevent_root() {
   if [[ $EUID -eq 0 ]]; then
-    print_error "The script should not be run as root." >&2
+    print_error "The script should not be run as root."
     return 1
   fi
 }
 
 check_package() {
   if ! command -v "$1" &>/dev/null; then
-    print_error "Missing required \"${1}\" package." >&2
+    print_error "Missing required ${1} package."
     return 1
   fi
 }

@@ -3,17 +3,19 @@
 source "${ROOT_DIR}/lib/config.sh"
 
 print_error() {
-  printf '%sError:%s %s\n' "$BOLD_RED" "$RESET" "$1"
+  printf '%s%s%s\n' "$BOLD_RED" "$1" "$RESET" >&2
 }
 
 is_same_path() {
   [[ "$(realpath -- "$1")" == "$(realpath -- "$2")" ]]
 }
 
+is_target_dir() {
+  [[ "$1" == "$TARGET_DIR" ]]
+}
+
 is_shared_dir() {
   local dir
-
-  [[ -d "$1" ]] || return 1
 
   for dir in "${SHARED_DIRS[@]}"; do
     [[ "$1" == "$dir" ]] && return 0

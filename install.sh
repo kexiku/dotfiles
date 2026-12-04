@@ -14,14 +14,14 @@ check_package stow
 echo "💾 Backing up existing configs..."
 
 backup_files() {
-  local entry source target backup
+  local entry source target backup parent
   entry="$1"
 
   while IFS='' read -r source; do
-    target="${source/#"$entry"/"$HOME"}" # Resolve the target path
+    target="${source/#"$entry"/"$TARGET_DIR"}"
     parent="${target%/*}"
 
-    if [[ -e "$target" ]]; then
+    if [[ ! -e "$target" ]]; then
       if [[ -L "$target" ]]; then
         rm -- "$target"
         printf '%sRemoved broken symlink:%s %s\n' "$YELLOW" "$RESET" "$target"
@@ -30,7 +30,7 @@ backup_files() {
     fi
 
     if is_same_path "$target" "$source"; then
-      printf '%s: Already linked to source, skipping' "$target"
+      printf '%s: Already linked to source, skipping\n' "$target"
       continue
     fi
 

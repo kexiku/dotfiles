@@ -48,8 +48,8 @@
     "*.bak": "shellscript",
     "*.desktop": "c",
     "*.ron": "rust",
+    "*ublock-static-filters*": "diff",
     "**/nano/nanorc": "shellscript",
-    "**/ublock/*filters*": "diff",
     "**/zsh/functions/*": "shellscript"
   },
   "files.exclude": {
@@ -98,7 +98,6 @@
   },
   "update.mode": "none",
   "window.commandCenter": false,
-  "window.menuBarVisibility": "compact",
   "window.newWindowDimensions": "fullscreen",
   "window.restoreFullscreen": true,
   "window.title": "${dirty}${rootNameShort}${separator}Code",
@@ -109,10 +108,12 @@
   "workbench.experimental.modernUI": true,
   "workbench.experimental.modernUIEditorTabStyle": "pill",
   "workbench.iconTheme": "a-file-icon-vscode",
-  "workbench.layoutControl.enabled": false,
   "workbench.preferredDarkColorTheme": "Dark Modern",
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   "workbench.startupEditor": "none",
   "workbench.tree.enableStickyScroll": false,
-  "editor.wordSeparators": "`~!@#$%^&*()=+[{]}\\|;:'\",.<>/?"
+  "editor.wordSeparators": "`~!@#$%^&*()=+[{]}\\|;:'\",.<>/?",
+  "workbench.browser.showInTitleBar": false,
+  "window.menuBarVisibility": "compact",
+  "workbench.layoutControl.enabled": false
 }

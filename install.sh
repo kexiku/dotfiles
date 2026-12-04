@@ -1,12 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 
-DOTFILES=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+ROOT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 BACKUP_DIR="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+PACKAGES="${ROOT_DIR}/packages"
 
 SHARED_DIRS=(
   "$HOME"
   "${HOME}/.config"
+  "${HOME}/.config/autostart"
   "${HOME}/.config/Code"
   "${HOME}/.local"
   "${HOME}/.local/share"
@@ -81,7 +83,7 @@ backup_files() {
     is_shared_dir "$target" &&  continue
     ! is_shared_dir "$parent" && continue
 
-    backup="${source/#"$DOTFILES"/"$BACKUP_DIR"}"
+    backup="${source/#"$PACKAGES"/"$BACKUP_DIR"}"
 
     mkdir -p -- "${backup%/*}"
     mv -- "$target" "$backup"
@@ -89,7 +91,7 @@ backup_files() {
   done < <(find "$entry" -mindepth 1)
 }
 
-for entry in "$DOTFILES"/*/; do
+for entry in "$PACKAGES"/*/; do
   entry=${entry%/} # Remove trailing slash
 
   backup_files "$entry"
@@ -100,7 +102,7 @@ mkdir -pv "${SHARED_DIRS[@]}"
 
 echo "🔗 Stowing dotfiles..."
 
-for entry in "$DOTFILES"/*/; do
+for entry in "$PACKAGES"/*/; do
   entry=${entry%/} # Remove trailing slash
 
   stow -v "$entry"

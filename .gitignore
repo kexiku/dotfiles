@@ -5,9 +5,9 @@
 
 **/Code/User/*
 !**/Code/User/snippets/
+!**/Code/User/dictionary.txt
 !**/Code/User/keybindings.json
 !**/Code/User/settings.json
-!**/Code/User/dictionary.txt
 
 **/zsh/plugins/
 **/zsh/themes/

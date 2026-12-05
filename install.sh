@@ -11,12 +11,13 @@ done
 prevent_root
 check_package stow
 
+packages=("$STOW_DIR"/*/)
+packages=("${packages[@]%/}") # Strip trailing slashes
+
 echo "💾 Backing up existing configs..."
 
-for pkg in "$PACKAGES"/*/; do
+for pkg in "${packages[@]}"; do
   BACKUP_COUNT=0
-  pkg=${pkg%/} # Remove trailing slash
-
   backup_configs "$pkg"
 
   [[ "$BACKUP_COUNT" != 0 ]] && continue
@@ -26,14 +27,12 @@ done
 printf 'Backup completed for %s files ✓\n' "$BACKUP_COUNT"
 
 echo "📂 Creating required directories..."
-mkdir -pv "${SHARED_DIRS[@]}"
+mkdir -pv "$TARGET_DIR" "${SHARED_DIRS[@]}"
 
 echo "🔗 Stowing dotfiles..."
 
-for pkg in "$PACKAGES"/*/; do
-  pkg=${pkg%/} # Remove trailing slash
-
-  stow -v --target="${TARGET_DIR}" "$pkg"
+for pkg in "${packages[@]}"; do
+  stow -v --dir="${STOW_DIR}" --target="${TARGET_DIR}" "${pkg##*/}"
 done
 
 echo "Done!"

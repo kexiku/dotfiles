@@ -1,8 +1,8 @@
 [[ -n "${_CONFIG_LOADED:-}" ]] && return || _CONFIG_LOADED=1
 
+STOW_DIR="${ROOT_DIR}/packages"
 TARGET_DIR="$HOME"
 BACKUP_DIR="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-PACKAGES="${ROOT_DIR}/packages"
 
 SHARED_DIRS=(
   "${HOME}/.config"

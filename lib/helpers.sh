@@ -23,3 +23,8 @@ is_shared_dir() {
 
   return 1
 }
+
+is_unfolded() {
+  [[ ! -d "$1" ]] && return 1
+  is_target_dir "$1" || is_shared_dir "$1"
+}

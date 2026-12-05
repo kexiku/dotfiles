@@ -14,34 +14,32 @@ check_package stow
 echo "💾 Backing up existing configs..."
 
 backup_files() {
-  local entry source target backup parent
+  local entry src target parent backup
   entry="$1"
 
-  while IFS='' read -r source; do
-    target="${source/#"$entry"/"$TARGET_DIR"}"
+  while IFS='' read -r src; do
+    target="${src/#"$entry"/"$TARGET_DIR"}"
     parent="${target%/*}"
 
-    if [[ ! -e "$target" ]]; then
-      if [[ -L "$target" ]]; then
-        rm -- "$target"
-        printf '%sRemoved broken symlink:%s %s\n' "$YELLOW" "$RESET" "$target"
-      fi
+    # Skip if nothing to backup
+    [[ -e "$target" || -L "$target" ]] || continue
+
+    # Check for unfolded (=never linked) directories
+    is_unfolded "$parent" || continue
+    is_unfolded "$target" && continue
+
+    if [[ -L "$target" && ! -e "$target" ]]; then
+      rm -- "$target"
+      printf '%sRemoved broken symlink:%s %s\n' "$YELLOW" "$RESET" "$target"
       continue
     fi
 
-    if is_same_path "$target" "$source"; then
-      printf '%s: Already linked to source, skipping\n' "$target"
+    if is_same_path "$target" "$src"; then
+      printf '%s: Already linked, skipping.\n' "$target"
       continue
     fi
 
-    is_target_dir "$parent" || is_shared_dir "$parent" || continue
-
-    if [[ -d "$target" ]]; then
-      is_target_dir "$target" && continue
-      is_shared_dir "$target" && continue
-    fi
-
-    backup="${source/#"$PACKAGES"/"$BACKUP_DIR"}"
+    backup="${BACKUP_DIR}/${src#"$PACKAGES"/}"
 
     mkdir -p -- "${backup%/*}"
     mv -- "$target" "$backup"

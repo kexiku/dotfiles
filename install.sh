@@ -13,52 +13,17 @@ check_package stow
 
 echo "💾 Backing up existing configs..."
 
-backup_files() {
-  local entry src target parent backup
-  entry="$1"
-
-  while IFS='' read -r src; do
-    target="${src/#"$entry"/"$TARGET_DIR"}"
-    parent="${target%/*}"
-
-    # Skip if nothing to backup
-    [[ -e "$target" || -L "$target" ]] || continue
-
-    # Check for unfolded (=never linked) directories
-    is_unfolded "$parent" || continue
-    is_unfolded "$target" && continue
-
-    if [[ -L "$target" && ! -e "$target" ]]; then
-      rm -- "$target"
-      printf '%sRemoved broken symlink:%s %s\n' "$YELLOW" "$RESET" "$target"
-      continue
-    fi
-
-    if is_same_path "$target" "$src"; then
-      printf '%s: Already linked, skipping.\n' "$target"
-      continue
-    fi
-
-    backup="${BACKUP_DIR}/${src#"$PACKAGES"/}"
-
-    mkdir -p -- "${backup%/*}"
-    mv -- "$target" "$backup" && ((backup_count++))
-    printf '%sBacked up:%s %s\n' "$GREEN" "$RESET" "$backup"
-  done < <(find "$entry" -mindepth 1)
-}
-
 for pkg in "$PACKAGES"/*/; do
-  backup_count=0
+  BACKUP_COUNT=0
   pkg=${pkg%/} # Remove trailing slash
 
-  backup_files "$pkg"
+  backup_configs "$pkg"
 
-  if [[ "$backup_count" == 0 ]]; then
-    printf 'No dotfiles found for %s, skipping.\n' "${pkg##*/}"
-  fi
+  [[ "$BACKUP_COUNT" != 0 ]] && continue
+  printf 'No config files found for %s, skipping.\n' "${pkg##*/}"
 done
 
-printf 'Backup completed for %s files ✓\n' "$backup_count"
+printf 'Backup completed for %s files ✓\n' "$BACKUP_COUNT"
 
 echo "📂 Creating required directories..."
 mkdir -pv "${SHARED_DIRS[@]}"

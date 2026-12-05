@@ -42,16 +42,23 @@ backup_files() {
     backup="${BACKUP_DIR}/${src#"$PACKAGES"/}"
 
     mkdir -p -- "${backup%/*}"
-    mv -- "$target" "$backup"
+    mv -- "$target" "$backup" && ((backup_count++))
     printf '%sBacked up:%s %s\n' "$GREEN" "$RESET" "$backup"
   done < <(find "$entry" -mindepth 1)
 }
 
 for pkg in "$PACKAGES"/*/; do
+  backup_count=0
   pkg=${pkg%/} # Remove trailing slash
 
   backup_files "$pkg"
+
+  if [[ "$backup_count" == 0 ]]; then
+    printf 'No dotfiles found for %s, skipping.\n' "${pkg##*/}"
+  fi
 done
+
+printf 'Backup completed for %s files ✓\n' "$backup_count"
 
 echo "📂 Creating required directories..."
 mkdir -pv "${SHARED_DIRS[@]}"
@@ -64,4 +71,4 @@ for pkg in "$PACKAGES"/*/; do
   stow -v --target="${TARGET_DIR}" "$pkg"
 done
 
-echo "✅ Done!"
+echo "Done!"

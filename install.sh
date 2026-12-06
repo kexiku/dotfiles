@@ -15,13 +15,10 @@ packages=("$STOW_DIR"/*/)
 packages=("${packages[@]%/}") # Strip trailing slashes
 
 print_header "💾 Backing up existing configs..."
+BACKUP_COUNT=0
 
 for pkg in "${packages[@]}"; do
-  BACKUP_COUNT=0
   backup_configs "$pkg"
-
-  [[ "$BACKUP_COUNT" != 0 ]] && continue
-  printf 'No config files found for %s, skipping.\n' "${pkg##*/}"
 done
 
 printf 'Backup completed for %s files.\n' "$BACKUP_COUNT"

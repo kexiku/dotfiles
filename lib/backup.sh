@@ -21,18 +21,20 @@ backup_configs() {
     if [[ -L "$target" && ! -e "$target" ]]; then
       rm -- "$target"
       printf '%sRemoved broken symlink:%s %s\n' "$YELLOW" "$RESET" "$target"
+      ((BACKUP_COUNT++)) || true
       continue
     fi
 
     if is_same_path "$target" "$src"; then
       printf '%s: Already linked, skipping.\n' "$target"
+      ((BACKUP_COUNT++)) || true
       continue
     fi
 
     backup="${BACKUP_DIR}/${src#"$PACKAGES"/}"
 
     mkdir -p -- "${backup%/*}"
-    mv -- "$target" "$backup" && ((BACKUP_COUNT++))
+    mv -- "$target" "$backup" && ((++BACKUP_COUNT))
     printf '%sBacked up:%s %s\n' "$GREEN" "$RESET" "$backup"
   done < <(find "$entry" -mindepth 1)
 }

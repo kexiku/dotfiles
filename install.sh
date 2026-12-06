@@ -14,7 +14,7 @@ check_package stow
 packages=("$STOW_DIR"/*/)
 packages=("${packages[@]%/}") # Strip trailing slashes
 
-echo "💾 Backing up existing configs..."
+print_header "💾 Backing up existing configs..."
 
 for pkg in "${packages[@]}"; do
   BACKUP_COUNT=0
@@ -24,15 +24,25 @@ for pkg in "${packages[@]}"; do
   printf 'No config files found for %s, skipping.\n' "${pkg##*/}"
 done
 
-printf 'Backup completed for %s files ✓\n' "$BACKUP_COUNT"
+printf 'Backup completed for %s files.\n' "$BACKUP_COUNT"
 
-echo "📂 Creating required directories..."
-mkdir -pv "$TARGET_DIR" "${SHARED_DIRS[@]}"
+print_header "📂 Creating config directories..."
+missing=()
 
-echo "🔗 Stowing dotfiles..."
+for dir in "${SHARED_DIRS[@]}"; do
+  [[ -d "$dir" ]] || missing+=("$dir")
+done
+
+if (( ${#missing[@]} )); then
+  mkdir -pv "${missing[@]}"
+else
+  printf 'All needed directories already exist, skipping.\n'
+fi
+
+print_header "🔗 Stowing dotfiles..."
 
 for pkg in "${packages[@]}"; do
   stow -v --dir="${STOW_DIR}" --target="${TARGET_DIR}" "${pkg##*/}"
 done
 
-echo "Done!"
+print_header "Done!"

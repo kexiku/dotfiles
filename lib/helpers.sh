@@ -6,6 +6,10 @@ print_error() {
   printf '%s%s%s\n' "$BOLD_RED" "$1" "$RESET" >&2
 }
 
+print_header() {
+  printf '%s%s%s\n' "$BOLD_WHITE" "$1" "$RESET"
+}
+
 is_same_path() {
   [[ "$(realpath -- "$1")" == "$(realpath -- "$2")" ]]
 }

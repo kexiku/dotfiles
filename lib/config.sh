@@ -1,18 +1,19 @@
 [[ -n "${_CONFIG_LOADED:-}" ]] && return || _CONFIG_LOADED=1
 
 STOW_DIR="${ROOT_DIR}/packages"
-TARGET_DIR="$HOME"
+TARGET_DIR="${HOME}/.dotfiles-test"
 BACKUP_DIR="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 SHARED_DIRS=(
-  "${HOME}/.config"
-  "${HOME}/.config/autostart"
-  "${HOME}/.config/Code"
-  "${HOME}/.local"
-  "${HOME}/.local/share"
-  "${HOME}/.local/share/applications"
-  "${HOME}/.local/share/fonts"
-  "${HOME}/.local/share/icons"
+  "${TARGET_DIR}/.config"
+  "${TARGET_DIR}/.config/autostart"
+  "${TARGET_DIR}/.config/Code"
+  "${TARGET_DIR}/.local"
+  "${TARGET_DIR}/.local/bin"
+  "${TARGET_DIR}/.local/share"
+  "${TARGET_DIR}/.local/share/applications"
+  "${TARGET_DIR}/.local/share/fonts"
+  "${TARGET_DIR}/.local/share/icons"
 )
 
 if [[ -t 1 ]]; then

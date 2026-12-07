@@ -8,7 +8,7 @@ done
 packages=("$STOW_DIR"/*/)
 packages=("${packages[@]%/}") # Strip trailing slashes
 
-print_header "💾 Backing up existing configs..."
+header "💾 Backing up existing configs..."
 BACKUP_COUNT=0
 
 for pkg in "${packages[@]}"; do

@@ -11,17 +11,11 @@ options=(
   "Quit"
 )
 
-actions=(
-  "run stow.sh"
-  # "run update.sh"
-  "exit"
-)
-
 selected=0
 count="${#options[@]}"
 
 tput civis # Hide cursor
-# trap 'tput cnorm; clear' EXIT # Restore cursor on exit
+trap 'tput cnorm; clear' EXIT # Restore cursor on exit
 
 while true; do
   clear
@@ -41,7 +35,7 @@ while true; do
   case $key in
     $'\e')
       seq=''
-      read -rsn2 seq
+      read -rsn2 -t 0.1 seq || true
       case $seq in
         '[A') selected=$(( (selected - 1 + count) % count )) ;; # Up arrow escape sequence
         '[B') selected=$(( (selected + 1) % count )) ;; # Down arrow escape sequence
@@ -58,6 +52,9 @@ while true; do
 done
 
 tput cnorm
-# clear
+clear
 
-"${actions[selected]}"
+case "$selected" in
+  0) run stow.sh ;;
+  1) exit ;;
+esac

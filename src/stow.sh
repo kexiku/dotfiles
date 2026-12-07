@@ -36,13 +36,12 @@ draw_menu() {
   done
 }
 
-tput civis # Hide cursor
-trap 'tput cnorm' EXIT # Restore cursor on exit
+cleanup() {
+  tput cnorm # Restore cursor on exit
+}
 
+trap cleanup EXIT
 run_menu --mode="multi"
-
-tput cnorm
-clear
 
 selected_packages=()
 

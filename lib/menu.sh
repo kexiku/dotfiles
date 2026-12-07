@@ -3,6 +3,7 @@
 run_menu() {
   local mode=single key rest
 
+  # Extract options
   while (( $# )); do
     case "$1" in
       --mode=*) mode="${1#--mode=}"; shift ;;
@@ -11,18 +12,19 @@ run_menu() {
     esac
   done
 
-  flip_state() {
+  flip_selected_state() {
     [[ "$mode" == multi ]] || return 0
     selected[cursor]=$(( 1 - ${selected[cursor]:-0} ))
   }
 
+  tput civis # Hide cursor
   draw_menu
 
   while true; do
     key=''
     IFS= read -rsn1 key
 
-    # Increase input length if escape sequence found
+    # Increase input length if escape sequence typed
     # (need for arrow keys to work)
     if [[ "$key" == $'\e' ]]; then
       rest=''
@@ -33,11 +35,14 @@ run_menu() {
     case "$key" in
       $'\e[A'|k) cursor=$(( (cursor - 1 + count) % count )) ;;
       $'\e[B'|j) cursor=$(( (cursor + 1) % count )) ;;
-      ' ')       flip_state ;;
+      ' ')       flip_selected_state ;;
       '')        break ;; # Enter key
       q)         clear; exit ;;
     esac
 
     draw_menu
   done
+
+  tput cnorm # Restore cursor
+  clear
 }

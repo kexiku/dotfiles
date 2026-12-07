@@ -27,15 +27,14 @@ draw_menu() {
   done
 }
 
-tput civis # Hide cursor
-trap 'tput cnorm' EXIT # Restore cursor on exit
+cleanup() {
+  tput cnorm # Restore cursor on exit
+}
 
+trap cleanup EXIT
 run_menu
 
-tput cnorm
-clear
-
 case "$cursor" in
-  0) run sto.sh ;;
+  0) run stow.sh ;;
   1) exit ;;
 esac

@@ -11,4 +11,4 @@ done
 prevent_root
 check_package stow
 
-run menu.sh
+run launcher.sh

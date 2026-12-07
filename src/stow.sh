@@ -39,29 +39,7 @@ draw_menu() {
 tput civis # Hide cursor
 trap 'tput cnorm' EXIT # Restore cursor on exit
 
-draw_menu
-
-while true; do
-  key=''
-  IFS= read -rsn1 key
-
-  # Increase input length if escape sequence found
-  # (need for arrow keys to be recognized)
-  if [[ "$key" == $'\e' ]]; then
-    read -rsn2 -t 0.1 rest || true
-    key+="$rest"
-  fi
-
-  case "$key" in
-    $'\e[A'|k) cursor=$(( ( cursor - 1 + count ) % count )) ;;
-    $'\e[B'|j) cursor=$(( ( cursor + 1 ) % count )) ;;
-    ' ')       selected[cursor]=$(( 1 - selected[cursor] )) ;; # Flip the selected state
-    '')        break ;; # Enter
-    q)         clear; exit ;;
-  esac
-
-  draw_menu
-done
+run_menu --mode="multi"
 
 tput cnorm
 clear

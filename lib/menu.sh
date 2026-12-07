@@ -1,0 +1,43 @@
+[[ -n "${_MENU_LOADED:-}" ]] && return || _MENU_LOADED=1
+
+run_menu() {
+  local mode=single key rest
+
+  while (( $# )); do
+    case "$1" in
+      --mode=*) mode="${1#--mode=}"; shift ;;
+      --)       shift; break ;;
+      *)        break ;;
+    esac
+  done
+
+  flip_state() {
+    [[ "$mode" == multi ]] || return 0
+    selected[cursor]=$(( 1 - ${selected[cursor]:-0} ))
+  }
+
+  draw_menu
+
+  while true; do
+    key=''
+    IFS= read -rsn1 key
+
+    # Increase input length if escape sequence found
+    # (need for arrow keys to work)
+    if [[ "$key" == $'\e' ]]; then
+      rest=''
+      read -rsn2 -t 0.1 rest || true
+      key+="$rest"
+    fi
+
+    case "$key" in
+      $'\e[A'|k) cursor=$(( (cursor - 1 + count) % count )) ;;
+      $'\e[B'|j) cursor=$(( (cursor + 1) % count )) ;;
+      ' ')       flip_state ;;
+      '')        break ;; # Enter key
+      q)         clear; exit ;;
+    esac
+
+    draw_menu
+  done
+}

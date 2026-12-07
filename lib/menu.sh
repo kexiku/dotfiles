@@ -1,4 +1,4 @@
-[[ -n "${_MENU_LOADED:-}" ]] && return || _MENU_LOADED=1
+[[ -n "${_LIB_MENU_LOADED:-}" ]] && return || _LIB_MENU_LOADED=1
 
 run_menu() {
   local mode=single flipped key rest

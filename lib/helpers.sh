@@ -1,4 +1,4 @@
-[[ -n "${_HELPERS_LOADED:-}" ]] && return || _HELPERS_LOADED=1
+[[ -n "${_LIB_HELPERS_LOADED:-}" ]] && return || _LIB_HELPERS_LOADED=1
 
 source "${ROOT_DIR}/lib/config.sh"
 

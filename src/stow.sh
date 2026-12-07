@@ -57,7 +57,7 @@ for pkg in "${selected_packages[@]}"; do
   backup_configs "$pkg"
 done
 
-printf 'Backup completed for %s files.\n' "$BACKUP_COUNT"
+status_backup_completed "$BACKUP_COUNT"
 
 header "📁 Creating config directories..."
 missing=()

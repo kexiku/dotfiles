@@ -1,4 +1,4 @@
-[[ -n "${_PRINT_LOADED:-}" ]] && return || _PRINT_LOADED=1
+[[ -n "${_LIB_PRINT_LOADED:-}" ]] && return || _LIB_PRINT_LOADED=1
 
 source "${ROOT_DIR}/lib/config.sh"
 
@@ -9,6 +9,10 @@ err() {
 welcome() {
   printf '%s📂 Kexi'\''s Dotfiles%s\n' "$BOLD_CYAN" "$RESET"
   printf 'What would you like to do?\n\n'
+}
+
+header() {
+  printf '%s%s%s\n' "$BOLD_WHITE" "$1" "$RESET"
 }
 
 help_stow_menu() {
@@ -44,24 +48,4 @@ package_highlighted() {
   (( state == 1 )) && mark="*"
 
   printf '  %s[%s%s%s] %s%s\n' "$BOLD_WHITE" "$BOLD_GREEN" "$mark" "$BOLD_WHITE" "$pkg" "$RESET"
-}
-
-header() {
-  printf '%s%s%s\n' "$BOLD_WHITE" "$1" "$RESET"
-}
-
-status_broken_link_removed() {
-  printf '%sRemoved broken symlink:%s %s\n' "$YELLOW" "$RESET" "$1"
-}
-
-status_already_linked() {
-  printf '%s: Already linked, skipping.\n' "$1"
-}
-
-status_backup_created() {
-  printf '%sBacked up:%s %s\n' "$GREEN" "$RESET" "$backup"
-}
-
-status_dirs_already_exist() {
-  printf 'All needed directories already exist, skipping.\n'
 }

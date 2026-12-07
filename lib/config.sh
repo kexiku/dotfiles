@@ -1,4 +1,4 @@
-[[ -n "${_CONFIG_LOADED:-}" ]] && return || _CONFIG_LOADED=1
+[[ -n "${_LIB_CONFIG_LOADED:-}" ]] && return || _LIB_CONFIG_LOADED=1
 
 STOW_DIR="${ROOT_DIR}/packages"
 TARGET_DIR="$HOME"

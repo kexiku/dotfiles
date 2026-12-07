@@ -1,8 +1,8 @@
-[[ -n "${_BACKUP_LOADED:-}" ]] && return || _BACKUP_LOADED=1
+[[ -n "${_LIB_BACKUP_LOADED:-}" ]] && return || _LIB_BACKUP_LOADED=1
 
 source "${ROOT_DIR}/lib/config.sh"
 source "${ROOT_DIR}/lib/helpers.sh"
-source "${ROOT_DIR}/lib/print.sh"
+source "${ROOT_DIR}/lib/status.sh"
 
 backup_configs() {
   local entry src rel target parent backup backup_total

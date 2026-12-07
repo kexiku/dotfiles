@@ -1,4 +1,4 @@
-[[ -n "${_VALIDATION_LOADED:-}" ]] && return || _VALIDATION_LOADED=1
+[[ -n "${_LIB_VALIDATION_LOADED:-}" ]] && return || _LIB_VALIDATION_LOADED=1
 
 source "${ROOT_DIR}/lib/config.sh"
 source "${ROOT_DIR}/lib/print.sh"

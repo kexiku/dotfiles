@@ -42,12 +42,15 @@ cleanup() {
 }
 
 trap cleanup EXIT
-run_menu --mode="multi"
 
 selected_packages=()
 
-for i in "${!packages[@]}"; do
-  (( ${selected[i]} == 1 )) && selected_packages+=("${packages[i]}")
+while (( ${#selected_packages[@]} == 0 )); do
+  run_menu --mode="multi"
+
+  for i in "${!packages[@]}"; do
+    (( ${selected[i]} == 1 )) && selected_packages+=("${packages[i]}")
+  done
 done
 
 header "💾 Backing up existing configs..."

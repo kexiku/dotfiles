@@ -11,12 +11,26 @@ welcome() {
   printf 'What would you like to do?\n\n'
 }
 
-option() {
+option_regular() {
   printf '  %s\n' "$1"
 }
 
-selected() {
+option_highlighted() {
   printf '  %s❯%s %s%s\n' "$BOLD_CYAN" "$BOLD_WHITE" "$1" "$RESET"
+}
+
+package_regular() {
+  local mark="$1"
+  local pkg="$2"
+
+  printf '  [%s%s%s] %s\n' "$GREEN" "$mark" "$RESET" "$pkg"
+}
+
+package_highlighted() {
+  local mark="$1"
+  local pkg="$2"
+
+  printf '  %s[%s%s%s] %s%s\n' "$BOLD_WHITE" "$BOLD_GREEN" "$mark" "$BOLD_WHITE" "$pkg" "$RESET"
 }
 
 header() {
@@ -33,4 +47,8 @@ status_already_linked() {
 
 status_backup_created() {
   printf '%sBacked up:%s %s\n' "$GREEN" "$RESET" "$backup"
+}
+
+status_directories_already_exist() {
+  printf 'All needed directories already exist, skipping.\n'
 }

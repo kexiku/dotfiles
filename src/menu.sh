@@ -11,50 +11,56 @@ options=(
   "Quit"
 )
 
-selected=0
 count="${#options[@]}"
+cursor=0
 
-tput civis # Hide cursor
-trap 'tput cnorm; clear' EXIT # Restore cursor on exit
-
-while true; do
+draw_menu() {
   clear
   welcome
 
   for i in "${!options[@]}"; do
-    if (( i == selected )); then
-      selected "${options[i]}"
+    if (( i == cursor )); then
+      option_highlighted "${options[i]}"
     else
-      option "${options[i]}"
+      option_regular "${options[i]}"
     fi
   done
+}
 
+tput civis # Hide cursor
+trap 'tput cnorm' EXIT # Restore cursor on exit
+
+draw_menu
+
+while true; do
   key=''
   IFS= read -rsn1 key
 
-  case $key in
+  case "$key" in
     $'\e')
       seq=''
       read -rsn2 -t 0.1 seq || true
       case $seq in
-        '[A') selected=$(( (selected - 1 + count) % count )) ;; # Up arrow escape sequence
-        '[B') selected=$(( (selected + 1) % count )) ;; # Down arrow escape sequence
+        '[A') cursor=$(( (cursor - 1 + count) % count )) ;; # Up arrow escape sequence
+        '[B') cursor=$(( (cursor + 1) % count )) ;; # Down arrow escape sequence
       esac
       ;;
-    k) selected=$(( (selected - 1 + count) % count )) ;;
-    j) selected=$(( (selected + 1) % count )) ;;
-    q) exit ;;
+    k) cursor=$(( (cursor - 1 + count) % count )) ;;
+    j) cursor=$(( (cursor + 1) % count )) ;;
+    q) clear; exit ;;
   esac
 
-  if [[ -z $key ]]; then # Enter (input string is empty)
+  if [[ -z "$key" ]]; then # Enter (input string is empty)
     break
   fi
+
+  draw_menu
 done
 
 tput cnorm
 clear
 
-case "$selected" in
+case "$cursor" in
   0) run stow.sh ;;
   1) exit ;;
 esac

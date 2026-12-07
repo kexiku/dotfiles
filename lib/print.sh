@@ -11,6 +11,13 @@ welcome() {
   printf 'What would you like to do?\n\n'
 }
 
+help_stow_menu() {
+  printf '\n%sUSAGE:%s\n' "$DIMMED" "$RESET"
+  printf '  %sSpace - Select%s\n' "$DIMMED" "$RESET"
+  printf '  %sa - Select all%s\n' "$DIMMED" "$RESET"
+  printf '  %sq - Exit%s\n' "$DIMMED" "$RESET"
+}
+
 option_regular() {
   printf '  %s\n' "$1"
 }
@@ -22,7 +29,7 @@ option_highlighted() {
 package_regular() {
   local state="$1"
   local pkg="$2"
-  local mark=''
+  local mark=' '
 
   (( state == 1 )) && mark="*"
 
@@ -32,6 +39,7 @@ package_regular() {
 package_highlighted() {
   local state="$1"
   local pkg="$2"
+  local mark=' '
 
   (( state == 1 )) && mark="*"
 

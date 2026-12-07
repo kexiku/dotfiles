@@ -28,7 +28,7 @@ draw_menu() {
 }
 
 cleanup() {
-  tput cnorm # Restore cursor on exit
+  tput cnorm # Restore cursor
 }
 
 trap cleanup EXIT

@@ -1,7 +1,7 @@
 [[ -n "${_MENU_LOADED:-}" ]] && return || _MENU_LOADED=1
 
 run_menu() {
-  local mode=single key rest
+  local mode=single flipped key rest
 
   # Extract options
   while (( $# )); do
@@ -12,7 +12,14 @@ run_menu() {
     esac
   done
 
-  flip_selected_state() {
+  flip_all() {
+    [[ "$mode" == multi ]] || return 0
+    flipped=$(( 1 - ${flipped:-${initial_state:-0}} ))
+
+    for i in "${!selected[@]}"; do selected[i]=$flipped; done
+  }
+
+  flip_current() {
     [[ "$mode" == multi ]] || return 0
     selected[cursor]=$(( 1 - ${selected[cursor]:-0} ))
   }
@@ -35,7 +42,8 @@ run_menu() {
     case "$key" in
       $'\e[A'|k) cursor=$(( (cursor - 1 + count) % count )) ;;
       $'\e[B'|j) cursor=$(( (cursor + 1) % count )) ;;
-      ' ')       flip_selected_state ;;
+      a)         flip_all ;;
+      ' ')       flip_current ;;
       '')        break ;; # Enter key
       q)         clear; exit ;;
     esac

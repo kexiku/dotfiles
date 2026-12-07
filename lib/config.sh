@@ -33,8 +33,9 @@ if [[ -t 1 ]]; then
   BOLD_CYAN=$'\033[1;96m'
   BOLD_WHITE=$'\033[1;97m'
 
-  REVERSE=$'\033[7m'
   RESET=$'\033[0m'
+  DIMMED=$'\033[2m'
+  REVERSE=$'\033[7m'
 else
   RED=''
   GREEN=''
@@ -52,6 +53,7 @@ else
   BOLD_CYAN=''
   BOLD_WHITE=''
 
-  REVERSE=''
   RESET=''
+  DIMMED=''
+  REVERSE=''
 fi

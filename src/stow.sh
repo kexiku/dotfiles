@@ -21,7 +21,7 @@ for pkg in "${packages[@]}"; do selected+=("$initial_state"); done
 draw_menu() {
   clear
   header "📦 Packages to stow:"
-  printf '(Use Space to select/deselect) \n\n'
+  printf '\n'
 
   for i in "${!packages[@]}"; do
     local state="${selected[i]}"
@@ -33,10 +33,12 @@ draw_menu() {
       package_regular "$state" "$pkg"
     fi
   done
+
+  help_stow_menu
 }
 
 cleanup() {
-  tput cnorm # Restore cursor on exit
+  tput cnorm # Restore cursor
 }
 
 trap cleanup EXIT

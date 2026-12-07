@@ -1,7 +1,7 @@
 [[ -n "${_CONFIG_LOADED:-}" ]] && return || _CONFIG_LOADED=1
 
 STOW_DIR="${ROOT_DIR}/packages"
-TARGET_DIR="${HOME}/.dotfiles-test"
+TARGET_DIR="$HOME"
 BACKUP_DIR="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 SHARED_DIRS=(
@@ -33,6 +33,7 @@ if [[ -t 1 ]]; then
   BOLD_CYAN=$'\033[1;96m'
   BOLD_WHITE=$'\033[1;97m'
 
+  REVERSE=$'\033[7m'
   RESET=$'\033[0m'
 else
   RED=''
@@ -51,5 +52,6 @@ else
   BOLD_CYAN=''
   BOLD_WHITE=''
 
+  REVERSE=''
   RESET=''
 fi

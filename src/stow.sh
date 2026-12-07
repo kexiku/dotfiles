@@ -1,15 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-ROOT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
-export ROOT_DIR
-
 for lib in "${ROOT_DIR}"/lib/*.sh; do
   source "$lib"
 done
-
-prevent_root
-check_package stow
 
 packages=("$STOW_DIR"/*/)
 packages=("${packages[@]%/}") # Strip trailing slashes
@@ -23,7 +17,7 @@ done
 
 printf 'Backup completed for %s files.\n' "$BACKUP_COUNT"
 
-print_header "📂 Creating config directories..."
+print_header "📁 Creating config directories..."
 missing=()
 
 for dir in "${SHARED_DIRS[@]}"; do

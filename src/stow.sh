@@ -17,7 +17,7 @@ done
 
 printf 'Backup completed for %s files.\n' "$BACKUP_COUNT"
 
-print_header "📁 Creating config directories..."
+header "📁 Creating config directories..."
 missing=()
 
 for dir in "${SHARED_DIRS[@]}"; do
@@ -30,10 +30,10 @@ else
   printf 'All needed directories already exist, skipping.\n'
 fi
 
-print_header "🔗 Stowing dotfiles..."
+header "🔗 Stowing dotfiles..."
 
 for pkg in "${packages[@]}"; do
   stow -v --dir="${STOW_DIR}" --target="${TARGET_DIR}" "${pkg##*/}"
 done
 
-print_header "Done!"
+header "Done!"

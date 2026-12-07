@@ -2,6 +2,7 @@
 
 source "${ROOT_DIR}/lib/config.sh"
 source "${ROOT_DIR}/lib/helpers.sh"
+source "${ROOT_DIR}/lib/print.sh"
 
 backup_configs() {
   local entry src rel target parent backup backup_total
@@ -21,12 +22,12 @@ backup_configs() {
 
     if [[ -L "$target" && ! -e "$target" ]]; then
       rm -- "$target"
-      printf '%sRemoved broken symlink:%s %s\n' "$YELLOW" "$RESET" "$target"
+      status_broken_link_removed "$target"
       continue
     fi
 
     if is_same_path "$target" "$src"; then
-      printf '%s: Already linked, skipping.\n' "$target"
+      status_already_linked "$target"
       continue
     fi
 
@@ -38,6 +39,6 @@ backup_configs() {
     backup_total=$(find "$backup" | wc -l)
     BACKUP_COUNT=$(( BACKUP_COUNT + backup_total ))
 
-    printf '%sBacked up:%s %s\n' "$GREEN" "$RESET" "$backup"
+    status_backup_created "$backup"
   done < <(find "$entry" -mindepth 1)
 }

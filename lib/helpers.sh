@@ -6,22 +6,6 @@ run() {
   bash "${ROOT_DIR}/src/${1}"
 }
 
-print_error() {
-  printf '%s%s%s\n' "$BOLD_RED" "$1" "$RESET" >&2
-}
-
-print_header() {
-  printf '%s%s%s\n' "$BOLD_WHITE" "$1" "$RESET"
-}
-
-print_option() {
-  printf '  %s\n' "$1"
-}
-
-print_selected() {
-  printf '  %s❯%s %s%s\n' "$BOLD_CYAN" "$BOLD_WHITE" "$1" "$RESET"
-}
-
 is_same_path() {
   [[ "$(realpath -- "$1")" == "$(realpath -- "$2")" ]]
 }

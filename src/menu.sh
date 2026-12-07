@@ -21,18 +21,17 @@ selected=0
 count="${#options[@]}"
 
 tput civis # Hide cursor
-trap 'tput cnorm; clear' EXIT # Restore cursor on exit
+# trap 'tput cnorm; clear' EXIT # Restore cursor on exit
 
 while true; do
   clear
-  printf '%s📂 Kexi'\''s Dotfiles%s\n' "$BOLD_CYAN" "$RESET"
-  printf 'What would you like to do?\n\n'
+  welcome
 
   for i in "${!options[@]}"; do
     if (( i == selected )); then
-      print_selected "${options[i]}"
+      selected "${options[i]}"
     else
-      print_option "${options[i]}"
+      option "${options[i]}"
     fi
   done
 
@@ -59,6 +58,6 @@ while true; do
 done
 
 tput cnorm
-clear
+# clear
 
 "${actions[selected]}"

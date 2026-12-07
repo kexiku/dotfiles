@@ -20,18 +20,17 @@ for pkg in "${packages[@]}"; do selected+=("$initial_state"); done
 
 draw_menu() {
   clear
-  printf 'Select packages to stow: \n\n'
+  header "📦 Packages to stow:"
+  printf '(Use Space to select/deselect) \n\n'
 
   for i in "${!packages[@]}"; do
-    local mark=" "
+    local state="${selected[i]}"
     local pkg="${packages[i]##*/}"
 
-    (( ${selected[i]} == 1 )) && mark="*"
-
     if (( i == cursor )); then
-      package_highlighted "$mark" "$pkg"
+      package_highlighted "$state" "$pkg"
     else
-      package_regular "$mark" "$pkg"
+      package_regular "$state" "$pkg"
     fi
   done
 }
@@ -68,7 +67,7 @@ done
 if (( ${#missing[@]} )); then
   mkdir -pv "${missing[@]}"
 else
-  status_directories_already_exist
+  status_dirs_already_exist
 fi
 
 header "🔗 Stowing dotfiles..."

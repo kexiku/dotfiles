@@ -17,6 +17,7 @@ Autoremove
 autoselect
 backupdir
 BIDI
+Bira
 boldtext
 bookstyle
 breaklonglines
@@ -28,7 +29,10 @@ cfdisk
 Childs
 chopwordleft
 chopwordright
+cinco
+civis
 cloze
+cnorm
 Codenames
 codepoints
 colonparsing
@@ -131,6 +135,7 @@ Macrotasks
 magick
 matchbrackets
 mattjakeman
+metacharacters
 metapackage
 Metapackages
 miamoremustachio
@@ -163,6 +168,7 @@ noninteractive
 nord
 Nori
 noto
+nowruz
 ntfs
 numbercolor
 nuska
@@ -175,6 +181,7 @@ opsz
 oscumorti
 pacman
 phonebook
+pierogi
 pipx
 pkgs
 playables
@@ -191,14 +198,17 @@ pushdminus
 quickblank
 quotestr
 rawsequences
+realpath
 rebinddelete
 refind
 Rescan
+restow
 righthand
 rmpc
 rosé
 rpms
 RPROMPT
+sakura
 sandboxed
 SAVEDEFAULT
 SAVEHIST
@@ -208,10 +218,12 @@ scrollercolor
 scrolloff
 selectedcolor
 sharehistory
+shellcheck
 showcursor
 sinonim
 smarthome
 softwrap
+songkran
 spotlightcolor
 stateflags
 statuscolor
@@ -264,10 +276,12 @@ xdpyinfo
 XOFF
 xsel
 xsettingsd
+yuris
 ZCACHE
 zcompcache
 zcompdump
 zcompile
+ZDOTDIR
 zhist
 zhistory
 zmodload

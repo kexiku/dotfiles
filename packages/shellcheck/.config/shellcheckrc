@@ -1,0 +1,31 @@
+## shellcheckrc: the ShellCheck local configuration file
+
+# Specify default shell dialect if a script lacks a shebang
+shell=bash
+
+# Follow 'source' or '.' statements even if the sourced file is not specified as input
+external-sources=true
+
+# Set relative base path for sourced files (SCRIPTDIR refers to the script's folder)
+source-path=SCRIPTDIR
+
+# Disable specific warning codes globally
+disable=SC1090,SC1091
+
+# Enable optional checks (run `shellcheck --list-optional` to see all available)
+enable=add-default-case,check-extra-masked-returns,check-set-e-suppressed,deprecate-which,quote-safe-variables,require-double-brackets
+
+
+## === RULES CHEAT SHEET ===
+
+## == INFO ==
+# SC1090: ShellCheck is not able to include sourced files from paths
+# SC1091: ShellCheck is not able to access the source file
+
+## == Optional ==
+# add-default-case:           Suggest adding a default case in `case` statements
+# check-extra-masked-returns: Check for additional cases where exit codes are masked
+# check-set-e-suppressed:     Notify when set -e is suppressed during function invocation
+# deprecate-which:            Suggest 'command -v' instead of 'which'
+# quote-safe-variables:       Suggest quoting variables without metacharacters
+# require-double-brackets:    Require [[ and warn about [ in Bash/Ksh
